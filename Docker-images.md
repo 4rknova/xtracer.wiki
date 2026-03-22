@@ -56,7 +56,7 @@ Create `docker-compose.yml`:
 
 ```yaml
 services:
-  xtracer-web:
+  xtracer:
     image: docker.io/4rknova/xtracer:latest
     container_name: xtracer
     restart: unless-stopped
@@ -64,24 +64,17 @@ services:
       - "8080:8080"
     environment:
       OMP_NUM_THREADS: "4"
-    command:
-      - --host
-      - 0.0.0.0
-      - --port
-      - "8080"
-      - --scene-dir
-      - /app/scene
-      - --web-root
-      - /app/web-client
-      - --verbose
+    command: ["--host","0.0.0.0","--port","8080","--scene-dir","/app/scene","--web-root","/app/web-client","--verbose"]
     volumes:
-      - ./scene:/app/scene
+      - ../config/xtracer/scene:/app/scene/custom
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
       interval: 20s
       timeout: 5s
       retries: 5
       start_period: 15s
+
+
 ```
 
 Start:
